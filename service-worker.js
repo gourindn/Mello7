@@ -1,10 +1,9 @@
-
 /* =========================================
    MELLO - SERVICE WORKER
-   Version 1.1
+   Version 1.2
 ========================================= */
 
-const CACHE_NAME = "mello-cache-v2";
+const CACHE_NAME = "mello-cache-v3";
 
 const APP_FILES = [
     "./",
@@ -23,8 +22,7 @@ const APP_FILES = [
     "./js/reminders.js",
     "./js/backup.js",
     "./js/app.js",
-    "./js/install.js",
-    "./js/updates.js"
+    "./js/install.js"
 ];
 
 
@@ -34,6 +32,8 @@ const APP_FILES = [
 
 self.addEventListener("install", event => {
 
+    self.skipWaiting();
+
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then(cache => cache.addAll(APP_FILES))
@@ -42,10 +42,9 @@ self.addEventListener("install", event => {
 });
 
 
-
- // =====================================
- // UPDATE MESSAGE
- // =====================================
+// =====================================
+// UPDATE MESSAGE
+// =====================================
 
 self.addEventListener("message", event => {
 
@@ -54,6 +53,8 @@ self.addEventListener("message", event => {
     }
 
 });
+
+
 // =====================================
 // 2. ACTIVATE
 // =====================================
