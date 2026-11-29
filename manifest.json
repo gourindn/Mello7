@@ -1,0 +1,26 @@
+
+{
+  "name": "Mello - A little help, every day.",
+  "short_name": "Mello",
+  "description": "A simple, friendly everyday organiser.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#C5F4A8",
+  "theme_color": "#C5F4A8",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

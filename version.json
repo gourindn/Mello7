@@ -1,0 +1,15 @@
+
+{
+  "version": "1.0.1",
+  "releaseDate": "2026-11-22",
+  "title": "Mello 1.0",
+  "message": "Welcome to the first release of Mello!",
+  "changes": [
+    "Organise your daily tasks",
+    "Manage your shopping lists",
+    "Create and save notes",
+    "Keep track of reminders",
+    "Backup and restore your data",
+    "Install Mello on your device"
+  ]
+}

@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#C5F4A8">
+
+    <meta name="description" content="Mello - A little help, every day.">
+
+    <title>Mello - A little help, every day</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <a href="#home" class="brand" data-view="home">
+            mello<span>.</span>
+        </a>
+
+        <button
+            class="profile-button"
+            id="profile-button"
+            type="button"
+            aria-label="Profile"
+        >
+            M
+        </button>
+
+        <!-- INSTALL BUTTON -->
+        <button
+            type="button"
+            id="install-app"
+            class="install-button"
+            hidden
+        >
+            + Install Mello
+        </button>
+
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+
+    <main>
+
+    <section class="app-screen" id="home" data-screen="home">
+
+        <section class="welcome-section">
+
+            <p class="eyebrow">YOUR PERSONAL ORGANISER</p>
+
+            <h1>Good morning<span>.</span></h1>
+
+            <p class="welcome-description">
+                A little help, every day.
+            </p>
+
+        </section>
+
+
+        <section class="today-card">
+
+            <div class="today-content">
+
+                <p class="card-label">YOUR DAY</p>
+
+                <h2>Make today count.</h2>
+
+                <p>Keep your little things organised.</p>
+
+                <button
+                    class="dark-button"
+                    type="button"
+                    data-view="tasks"
+                >
+                    View my tasks <span>→</span>
+                </button>
+
+            </div>
+
+            <div class="sun-decoration" aria-hidden="true">☀</div>
+
+        </section>
+
+
+        <section class="features-section">
+
+            <div class="section-heading">
+                <h2>Explore Mello</h2>
+            </div>
+
+            <div class="feature-grid">
+
+                <button
+                    class="feature-card tasks-card"
+                    type="button"
+                    data-view="tasks"
+                >
+                    <div class="feature-icon">✓</div>
+                    <span class="feature-arrow">↗</span>
+                    <span class="feature-title">My Tasks</span>
+                    <span class="feature-description">Stay on track</span>
+                </button>
+
+
+                <button
+                    class="feature-card shopping-card"
+                    type="button"
+                    data-view="shopping"
+                >
+                    <div class="feature-icon">🛍</div>
+                    <span class="feature-arrow">↗</span>
+                    <span class="feature-title">Shopping</span>
+                    <span class="feature-description">Your shopping list</span>
+                </button>
+
+
+                <button
+                    class="feature-card notes-card"
+                    type="button"
+                    data-view="notes"
+                >
+                    <div class="feature-icon">✎</div>
+                    <span class="feature-arrow">↗</span>
+                    <span class="feature-title">My Notes</span>
+                    <span class="feature-description">Ideas and thoughts</span>
+                </button>
+
+
+                <button
+                    class="feature-card reminders-card"
+                    type="button"
+                    data-view="reminders"
+                >
+                    <div class="feature-icon">♧</div>
+                    <span class="feature-arrow">↗</span>
+                    <span class="feature-title">Reminders</span>
+                    <span class="feature-description">Things to remember</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="little-note">
+
+            <div class="note-icon">✦</div>
+
+            <div>
+                <p class="eyebrow">A LITTLE REMINDER</p>
+                <h3>One thing at a time.</h3>
+                <p>Small steps make a big difference.</p>
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ================= TASKS ================= -->
+
+    <section
+        class="app-screen"
+        id="tasks"
+        data-screen="tasks"
+        hidden
+    >
+
+        <header class="screen-header">
+
+            <p class="eyebrow">GET THINGS DONE</p>
+
+            <h1>My Tasks<span>.</span></h1>
+
+            <p>Make space for what matters.</p>
+
+        </header>
+
+
+        <section class="task-summary">
+
+            <div class="summary-card">
+                <span id="task-pending-count">0</span>
+                <p>Pending</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="task-completed-count">0</span>
+                <p>Completed</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="task-total-count">0</span>
+                <p>Total</p>
+            </div>
+
+        </section>
+
+
+        <section class="task-form-section">
+
+            <h2>Add a task</h2>
+
+            <form id="task-form">
+
+                <label for="task-title">Task name</label>
+
+                <input
+                    type="text"
+                    id="task-title"
+                    name="title"
+                    placeholder="What do you need to do?"
+                    maxlength="120"
+                    required
+                >
+
+                <label for="task-date">Due date</label>
+
+                <input
+                    type="date"
+                    id="task-date"
+                    name="date"
+                >
+
+                <button type="submit" class="dark-button">
+                    + Add task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="task-list-section">
+
+            <h2>My list</h2>
+
+            <div class="task-filters">
+
+                <button type="button" data-task-filter="all" class="active">
+                    All
+                </button>
+
+                <button type="button" data-task-filter="pending">
+                    Pending
+                </button>
+
+                <button type="button" data-task-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+            <div id="task-list" class="task-list" aria-live="polite">
+
+                <p class="empty-state">
+                    No tasks yet. Add your first task!
+                </p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ================= SHOPPING ================= -->
+
+    <section
+        class="app-screen"
+        id="shopping"
+        data-screen="shopping"
+        hidden
+    >
+
+        <header class="screen-header">
+
+            <p class="eyebrow">KEEP IT ORGANISED</p>
+
+            <h1>Shopping<span>.</span></h1>
+
+            <p>Your shopping list, all in one place.</p>
+
+        </header>
+
+
+        <section class="shopping-summary">
+
+            <div class="summary-card">
+                <span id="shopping-total-count">0</span>
+                <p>Total items</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="shopping-bought-count">0</span>
+                <p>Purchased</p>
+            </div>
+
+        </section>
+
+
+        <section class="shopping-form-section">
+
+            <h2>Add an item</h2>
+
+            <form id="shopping-form">
+
+                <label for="shopping-item">Item name</label>
+
+                <input
+                    type="text"
+                    id="shopping-item"
+                    placeholder="What do you need?"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="shopping-quantity">Quantity</label>
+
+                <input
+                    type="number"
+                    id="shopping-quantity"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+                <button type="submit" class="dark-button">
+                    + Add item
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="shopping-list-section">
+
+            <h2>Your list</h2>
+
+            <div id="shopping-list" aria-live="polite">
+
+                <p class="empty-state">
+                    Your shopping list is empty.
+                </p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ================= NOTES ================= -->
+
+    <section
+        class="app-screen"
+        id="notes"
+        data-screen="notes"
+        hidden
+    >
+
+        <header class="screen-header">
+
+            <p class="eyebrow">SAVE YOUR THOUGHTS</p>
+
+            <h1>My Notes<span>.</span></h1>
+
+            <p>Your ideas deserve a place.</p>
+
+        </header>
+
+
+        <section class="notes-search-section">
+
+            <label for="notes-search">Find a note</label>
+
+            <input
+                type="search"
+                id="notes-search"
+                placeholder="Search your notes..."
+            >
+
+        </section>
+
+
+        <section class="note-form-section">
+
+            <h2>Create a note</h2>
+
+            <form id="note-form">
+
+                <input type="hidden" id="note-id">
+
+                <label for="note-title">Title</label>
+
+                <input
+                    type="text"
+                    id="note-title"
+                    placeholder="Give your note a title"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="note-content">Your note</label>
+
+                <textarea
+                    id="note-content"
+                    rows="5"
+                    placeholder="Write something..."
+                    maxlength="10000"
+                    required
+                ></textarea>
+
+                <div class="note-form-actions">
+
+                    <button type="submit" class="dark-button" id="save-note">
+                        Save note
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-note-edit"
+                        hidden
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <section class="notes-list-section">
+
+            <h2>Saved notes</h2>
+
+            <div id="notes-lis" aria-live="polite">
+
+                <p class="empty-state">
+                    No notes yet. Create your first note!
+                </p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ================= REMINDERS ================= -->
+
+    <section
+        class="app-screen"
+        id="reminders"
+        data-screen="reminders"
+        hidden
+    >
+
+        <header class="screen-header">
+
+            <p class="eyebrow">DON'T FORGET</p>
+
+            <h1>Reminders<span>.</span></h1>
+
+            <p>Keep important moments in mind.</p>
+
+        </header>
+
+
+        <section class="reminder-form-section">
+
+            <h2>Create a reminder</h2>
+
+            <form id="reminder-form">
+
+                <label for="reminder-title">Reminder name</label>
+
+                <input
+                    type="text"
+                    id="reminder-title"
+                    placeholder="What should you remember?"
+                    maxlength="120"
+                    required
+                >
+
+                <label for="reminder-date">Date and time</label>
+
+                <input
+                    type="datetime-local"
+                    id="reminder-date"
+                    required
+                >
+
+                <label for="reminder-description">
+                    Description (optional)
+                </label>
+
+                <textarea
+                    id="reminder-description"
+                    rows="3"
+                    placeholder="Add some details..."
+                    maxlength="1000"
+                ></textarea>
+
+                <button type="submit" class="dark-button">
+                    + Save reminder
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="reminder-list-section">
+
+            <h2>Upcoming reminders</h2>
+
+            <div id="reminder-list" aria-live="polite">
+
+                <p class="empty-state">
+                    No reminders yet.
+                </p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ================= BACKUP & RESTORE ================= -->
+
+    <section
+        class="app-screen"
+        id="backup"
+        data-screen="backup"
+        hidden
+    >
+
+        <header class="screen-header">
+
+            <p class="eyebrow">YOUR DATA, YOUR CONTROL</p>
+
+            <h1>Backup & Restore<span>.</span></h1>
+
+            <p>Keep a copy of your important information.</p>
+
+        </header>
+
+
+        <section class="backup-card">
+
+            <div class="feature-icon">↓</div>
+
+            <h2>Export your data</h2>
+
+            <p>
+                Save your tasks, shipping lists, notes and reminders
+                in a backup file.
+            </p>
+
+            <button
+                type="button"
+                class="dark-button"
+                id="export-backup"
+            >
+                Download backup
+            </button>
+
+        </section>
+
+
+        <section class="restore-card">
+
+            <div class="feature-icon">↑</div>
+
+            <h2>Restore your data</h2>
+
+            <p>
+                Select a previous Mello backup file to restore your data.
+            </p>
+
+            <label for="import-backup">
+                Choose backup file
+            </label>
+
+            <input
+                type="file"
+                id="import-backup"
+                accept=".json,application/json"
+            >
+
+            <button
+                type="button"
+                class="dark-button"
+                id="restore-backup"
+            >
+                Restore backup
+            </button>
+
+            <p id="backup-status" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= BOTTOM NAVIGATION ================= -->
+
+<nav class="bottom-nav" aria-label="Main navigation">
+
+    <button
+        class="nav-item active"
+        type="button"
+        data-view="home"
+        id="nav-home"
+    >
+        <span aria-hidden="true">⌂</span>
+        <small>Home</small>
+    </button>
+
+
+    <button
+        class="nav-item"
+        type="button"
+        data-view="tasks"
+        id="nav-tasks"
+    >
+        <span aria-hidden="true">✓</span>
+        <small>Tasks</small>
+    </button>
+
+
+    <button
+        class="nav-item"
+        type="button"
+        data-view="shopping"
+        id="nav-shopping"
+    >
+        <span aria-hidden="true">🛍</span>
+        <small>Shopping</small>
+    </button>
+
+
+    <button
+        class="nav-item"
+        type="button"
+        data-view="notes"
+        id="nav-notes"
+    >
+        <span aria-hidden="true">▤</span>
+        <small>Notes</small>
+    </button>
+
+</nav>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="js/database.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/shopping.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/app.js"></script>
+<script src="js/install.js"></script>
+<script src="js/updates.js?v=3"></script>
+
+<!-- ================= SERVICE WORKER ================= -->
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+
+            .then(registration => {
+
+                console.log(
+                    "Mello offline support enabled:",
+                    registration.scope
+                );
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Service worker registration failed:",
+                    error
+                );
+
+            });
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
