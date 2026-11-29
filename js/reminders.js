@@ -26,7 +26,7 @@ const Reminders = (() => {
 
         reminders = await MelloDB.getAll(STORE);
 
-        initialized = true;error
+        initialized = true;
         render();
 
     }
