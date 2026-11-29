@@ -1,83 +1,76 @@
-Mello 🌱
+# Mello
 
-A little help, every day.
+**A little help, every day.**
 
-Mello is a little personal organiser I built to make everyday things easier to keep track of.
+Mello is a lightweight, offline-first personal organiser built for everyday life. Whether you're jotting down quick notes, keeping track of daily tasks, or making a grocery run, everything stays right on your device. There are no accounts to create, no cloud tracking, and no internet connection required once you open it.
 
-Sometimes it's a task you don't want to forget, something you need to buy, a note you want to save, or a reminder for later. I wanted a simple place where all of these things could live together.
-
-That's how Mello started.
-
-What can you do with Mello?
-
-- Tasks – Add everyday tasks, set due dates and keep track of what needs to get done.
-- Shopping – Make a shopping list and keep track of items and quantities.
-- Notes – Write down thoughts, ideas or anything you want to remember.
-- Reminders – Set reminders for things you don't want to miss.
-- Backup & Restore – Create a backup of your information and restore it when needed.
-
-Made to work offline
-
-One thing I wanted for Mello was the ability to use it without always needing an internet connection.
-
-Mello is built as an offline-first Progressive Web App (PWA). It uses IndexedDB to store information locally on the device and service workers to support offline access.
-
-You can also install it on supported devices and use it like an app.
-
-Built with
-
-- HTML
-- CSS
-- JavaScript
-- IndexedDB
-- Service Workers
-- Web App Manifest
-
-Project structure
-
-Mello/
-├── index.html
-├── manifest.json
-├── service-worker.js
-├── version.json
-├── css/
-│   └── style.css
-├── js/
-│   ├── database.js
-│   ├── tasks.js
-│   ├── shopping.js
-│   ├── notes.js
-│   ├── reminders.js
-│   ├── backup.js
-│   ├── app.js
-│   ├── install.js
-│   └── updates.js
-└── assets/
-    └── icons/
-        ├── icon-192.png
-        └── icon-512.png
-
-Running Mello locally
-
-Want to try it out?
-
-1. Clone or download this repository.
-2. Open the project folder in a code editor.
-3. Start a local development server.
-4. Open the local URL in your browser.
-
-A local server is recommended because features like service workers and PWA installation require HTTPS or localhost.
-
-A little about the project
-
-Mello is built around a simple idea: everyday organisation doesn't need to be complicated.
-
-I wanted the app to feel comfortable to use, with a clean interface, soft colours and straightforward features.
-
-It's a project I've enjoyed building, experimenting with and improving along the way.
-
-Thanks for checking out Mello! 🌱
+**Try it live:** https://gourindn.github.io/Mello7/  
+**Source code:** https://github.com/gourindn/Mello7
 
 ---
 
-Mello — A little help, every day.
+## What It Does
+
+- **Tasks:** Add what you need to get done, set due dates, and check things off as you go.
+- **Shopping:** Keep your shopping lists organized with item quantities.
+- **Notes:** Write, edit, and search through your personal notes anytime.
+- **Reminders:** Set reminders with specific dates and times so nothing slips through the cracks.
+- **Backup & Restore:** Export your data to a file whenever you want, and restore it easily if you switch devices.
+- **Works Offline:** Built as a Progressive Web App (PWA), so you can install it straight to your phone or desktop home screen and use it without internet access.
+
+---
+
+## Built With
+
+- **HTML, CSS & Vanilla JavaScript** — Kept fast and dependency-free.
+- **IndexedDB** — Stores all your tasks, notes, and lists locally in the browser.
+- **Service Worker & Web Manifest** — Handles offline caching and home screen installation.
+- **GitHub Pages** — Hosts the live web app.
+
+---
+
+## Project Layout
+
+Mello/
+├── index.html          # Main app interface and screens
+├── manifest.json       # Home screen install settings
+├── service-worker.js   # Offline caching logic
+├── version.json        # Version tracking
+├── css/
+│   └── style.css       # Layout, themes, and responsive design
+├── js/
+│   ├── app.js          # App startup, navigation, and event wiring
+│   ├── database.js     # Local IndexedDB storage helper
+│   ├── tasks.js        # Tasks feature
+│   ├── shopping.js     # Shopping list feature
+│   ├── notes.js        # Notes feature
+│   ├── reminders.js    # Reminders feature
+│   ├── backup.js       # Data export and restore
+│   └── install.js      # PWA install prompt
+└── assets/
+    └── icons/          # App icons (192x192 and 512x512)
+
+---
+
+## Running It Yourself
+
+**On your phone or browser:**
+Just visit https://gourindn.github.io/Mello7/ in Chrome or another modern browser. Tap **Install app** (or **Add to Home Screen** in your browser menu) to save it like a regular app.
+
+**For local development:**
+1. Clone the repo:
+   git clone https://github.com/gourindn/Mello7.git
+2. Serve the folder using a local server (like Acode Local Server on Android, VS Code Live Server, or `npx serve`).
+3. Open the local URL in your browser. *(Service Workers and IndexedDB require `http://` or `https://` and won't work if you open `index.html` directly as a local file.)*
+
+---
+
+## Your Data Stays Yours
+
+Everything you save in Mello lives inside your browser's IndexedDB storage. Nothing gets uploaded to a server. If you plan on clearing your browser data or switching phones, use the **Backup & Restore** option inside the app to save a copy first.
+
+---
+
+## License
+
+Open source under the MIT License.
